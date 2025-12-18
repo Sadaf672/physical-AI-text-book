@@ -1,0 +1,63 @@
+# Core dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+python-multipart==0.0.6
+
+# Database
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.23
+alembic==1.13.1
+
+# Authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-jwt==4.0.0
+
+# ROS 2 Interface
+rclpy==3.3.11
+rosgraph-msgs==1.1.0
+
+# AI/ML
+torch==2.1.0
+torchvision==0.16.0
+tensorflow==2.15.0
+numpy==1.24.3
+scipy==1.11.4
+pandas==2.1.4
+openai-whisper==20231117
+transformers==4.35.2
+datasets==2.15.0
+
+# Computer Vision
+opencv-python==4.8.1.78
+Pillow==10.1.0
+open3d==0.18.0
+
+# Robotics Simulation
+pybullet==3.2.5
+
+# Utilities
+python-slugify==8.0.1
+Pillow==10.1.0
+redis==5.0.1
+celery==5.3.4
+pyyaml==6.0.1
+requests==2.31.0
+aiofiles==23.2.1
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+factory-boy==3.3.0
+httpx==0.25.2
+
+# Logging & Monitoring
+structlog==23.2.0
+prometheus-client==0.19.0
+
+# Async & Concurrency
+asyncio==3.4.3
+concurrent-log-handler==0.9.20

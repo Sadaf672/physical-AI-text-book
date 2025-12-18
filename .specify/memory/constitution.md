@@ -1,55 +1,88 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: Initial creation → 0.1.0
+- Modified principles:
+    - Added I. Accuracy
+    - Added II. Clarity
+    - Added III. Reproducibility
+    - Added IV. Spec-Driven Rigor
+    - Added V. Traceability
+    - Added VI. Code Quality
+    - Added VII. Writing Clarity
+    - Added VIII. AI Use
+- Added sections: Key Standards, Constraints and Success Criteria
+- Removed sections: None
+- Templates requiring updates:
+    - .specify/templates/plan-template.md: ⚠ pending (Review "Constitution Check" section alignment with new principles)
+    - .specify/templates/spec-template.md: ✅ updated (No direct changes needed, implicit alignment with principles)
+    - .specify/templates/tasks-template.md: ✅ updated (No direct changes needed, implicit alignment with principles)
+    - .claude/commands/sp.adr.md: ✅ updated (Implicit alignment with principles)
+    - .claude/commands/sp.analyze.md: ✅ updated (Explicitly refers to constitution authority)
+    - .claude/commands/sp.checklist.md: ✅ updated (Implicit alignment with principles)
+    - .claude/commands/sp.clarify.md: ✅ updated (Implicit alignment with principles)
+    - .claude/commands/sp.constitution.md: ✅ updated (Self-referential, already processed)
+    - .claude/commands/sp.git.commit_pr.md: ✅ updated (Implicit alignment with principles)
+    - .claude/commands/sp.implement.md: ✅ updated (Implicit alignment with principles)
+    - .claude/commands/sp.phr.md: ✅ updated (Implicit alignment with principles)
+    - .claude/commands/sp.plan.md: ⚠ pending (Ensure `update-agent-context.ps1` or `CLAUDE.md` reflects new constitution principles)
+    - .claude/commands/sp.specify.md: ✅ updated (Implicit alignment with principles)
+    - .claude/commands/sp.tasks.md: ✅ updated (Implicit alignment with principles)
+- Follow-up TODOs: None
+-->
+# AI/Spec-Driven Book Creation with Docusaurus, Spec-Kit Plus, and GitHub Pages Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Accuracy
+Verify all content against official documentation (Docusaurus, GitHub, Spec-Kit Plus, Claude Code).
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Clarity
+Target technical readers; explain workflows step-by-step.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Reproducibility
+All setups, commands, and deployments must work from scratch.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Spec-Driven Rigor
+Follow Spec-Kit Plus structure (Specs → Topics → Tasks → Artifacts).
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Traceability
+All claims traceable to official sources; no guessing. Inline link citations in Markdown.
 
-### [PRINCIPLE_6_NAME]
+### VI. Code Quality
+Code must be tested, runnable, and well-formatted.
 
+### VII. Writing Clarity
+Flesch-Kincaid Grade 8–10.
 
-[PRINCIPLE__DESCRIPTION]
+### VIII. AI Use
+AI use allowed only for drafting; validate all outputs.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Key Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+*   All claims traceable to official sources; no guessing.
+*   Inline link citations in Markdown.
+*   Code must be tested, runnable, and well-formatted.
+*   Writing clarity: Flesch-Kincaid Grade 8–10.
+*   AI use allowed only for drafting; validate all outputs.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Constraints and Success Criteria
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Constraints:**
+*   Book length: 20–60 pages (~10,000–20,000 words).
+*   Must compile in Docusaurus and deploy to GitHub Pages.
+*   Follow Spec-Kit Plus workflow.
+*   Open-source compatible content (MIT/Apache-2).
+
+**Success Criteria:**
+*   Instructions and code work as written.
+*   Book covers full workflow: setup → write → test → deploy → maintain.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+*   Constitution supersedes all other practices.
+*   Amendments require documentation, approval, and a migration plan.
+*   All PRs/reviews must verify compliance.
+*   Complexity must be justified.
+*   Use `CLAUDE.md` for runtime development guidance.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 0.1.0 | **Ratified**: 2025-12-09 | **Last Amended**: 2025-12-09

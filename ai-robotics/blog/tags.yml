@@ -1,0 +1,54 @@
+facebook:
+  label: Facebook
+  permalink: /facebook
+  description: Facebook tag description
+
+hello:
+  label: Hello
+  permalink: /hello
+  description: Hello tag description
+
+docusaurus:
+  label: Docusaurus
+  permalink: /docusaurus
+  description: Docusaurus tag description
+
+hola:
+  label: Hola
+  permalink: /hola
+  description: Hola tag description
+
+about:
+  label: About
+  permalink: /about
+  description: About tag description
+
+bio:
+  label: Bio
+  permalink: /bio
+  description: Bio tag description
+
+journey:
+  label: Journey
+  permalink: /journey
+  description: Journey tag description
+
+GIAIC:
+  label: GIAIC
+  permalink: /giaic
+  description: Governor Initiative for Artificial Intelligence & Computing tag description
+
+robotics:
+  label: Robotics
+  permalink: /robotics
+  description: Robotics tag description
+
+programming:
+  label: Programming
+  permalink: /programming
+  description: Programming tag description
+
+beginner:
+  label: Beginner
+  permalink: /beginner
+  description: Beginner tag description

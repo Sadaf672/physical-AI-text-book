@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ../
+      dockerfile: docker/backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://robotics:password@db:5432/robotics_course
+      - ROS_DOMAIN_ID=1
+    volumes:
+      - ../backend:/app/backend
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw  # For GUI applications
+    depends_on:
+      - db
+      - redis
+    networks:
+      - robotics-net
+
+  frontend:
+    build:
+      context: ../
+      dockerfile: docker/backend/Dockerfile.frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../frontend:/app/frontend
+    depends_on:
+      - backend
+    networks:
+      - robotics-net
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=robotics_course
+      - POSTGRES_USER=robotics
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - robotics-net
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - robotics-net
+
+volumes:
+  postgres_data:
+
+networks:
+  robotics-net:
+    driver: bridge

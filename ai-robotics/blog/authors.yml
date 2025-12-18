@@ -1,0 +1,19 @@
+# sadaf khan:
+#   name: Sadaf khan
+#   title: AI & Computing Enthusiast | GIAIC Graduate
+#   url: https://www.linkedin.com/in
+#   image_url: sadaf.PNG
+
+#   page: true
+#   socials:
+#     linkedin: https://www.linkedin.com/in/Sadaf Khan-9bb 125332
+#     github: https://github.com/Sadaf672
+
+sadaf-khan:
+  name: Sadaf Khan
+  title: AI & Computing Enthusiast | GIAIC Graduate
+  url: https://github.com/Sadaf672
+  image_url: /img/sadaf-profile.png
+  socials:
+    linkedin: https://www.linkedin.com/in/sadaf-khan-9bb125332
+    github: https://github.com/Sadaf672

@@ -1,0 +1,829 @@
+openapi: 3.0.3
+info:
+  title: Physical AI & Humanoid Robotics Course API
+  description: API for the Physical AI & Humanoid Robotics Course platform
+  version: 1.0.0
+  contact:
+    name: Course Development Team
+    email: robotics-course@example.com
+
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+  - url: https://api.course-platform.com
+    description: Production server
+
+paths:
+  /api/v1/courses:
+    get:
+      summary: List all available courses
+      description: Retrieve a list of all available robotics courses
+      tags:
+        - Courses
+      parameters:
+        - name: limit
+          in: query
+          description: Number of courses to return
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          description: Number of courses to skip
+          required: false
+          schema:
+            type: integer
+            default: 0
+        - name: status
+          in: query
+          description: Filter by course status
+          required: false
+          schema:
+            type: string
+            enum: [draft, published, archived]
+      responses:
+        '200':
+          description: List of courses
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  courses:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Course'
+                  total:
+                    type: integer
+                  offset:
+                    type: integer
+        '400':
+          description: Invalid query parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      summary: Create a new course
+      description: Create a new robotics course (instructor/admin only)
+      tags:
+        - Courses
+      security:
+        - BearerAuth: [admin, instructor]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseCreate'
+      responses:
+        '201':
+          description: Course created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '400':
+          description: Invalid course data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+
+  /api/v1/courses/{courseId}:
+    get:
+      summary: Get course details
+      description: Retrieve detailed information about a specific course
+      tags:
+        - Courses
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Course details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '404':
+          description: Course not found
+
+    put:
+      summary: Update course
+      description: Update an existing course (instructor/admin only)
+      tags:
+        - Courses
+      security:
+        - BearerAuth: [admin, instructor]
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseUpdate'
+      responses:
+        '200':
+          description: Course updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '400':
+          description: Invalid course data
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Course not found
+
+    delete:
+      summary: Delete course
+      description: Delete a course (admin only)
+      tags:
+        - Courses
+      security:
+        - BearerAuth: [admin]
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Course deleted successfully
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Course not found
+
+  /api/v1/modules:
+    get:
+      summary: List modules in a course
+      description: Retrieve a list of modules for a specific course
+      tags:
+        - Modules
+      parameters:
+        - name: courseId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of modules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Module'
+        '400':
+          description: Invalid course ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/v1/lessons/{lessonId}/content:
+    get:
+      summary: Get lesson content
+      description: Retrieve the content for a specific lesson
+      tags:
+        - Lessons
+      parameters:
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Lesson content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonContent'
+        '404':
+          description: Lesson not found
+
+  /api/v1/activities/{activityId}/execute:
+    post:
+      summary: Execute an activity
+      description: Execute a robotics activity in simulation or on hardware
+      tags:
+        - Activities
+      security:
+        - BearerAuth: [student, instructor, admin]
+      parameters:
+        - name: activityId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivityExecution'
+      responses:
+        '200':
+          description: Activity executed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActivityResult'
+        '400':
+          description: Invalid activity parameters
+        '401':
+          description: Unauthorized
+        '404':
+          description: Activity not found
+        '500':
+          description: Execution error
+
+  /api/v1/simulations/{moduleId}/launch:
+    post:
+      summary: Launch simulation environment
+      description: Start a simulation environment for a specific module
+      tags:
+        - Simulations
+      security:
+        - BearerAuth: [student, instructor, admin]
+      parameters:
+        - name: moduleId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationConfig'
+      responses:
+        '200':
+          description: Simulation launched successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulationLaunchResult'
+        '400':
+          description: Invalid simulation configuration
+        '401':
+          description: Unauthorized
+        '404':
+          description: Module not found
+        '500':
+          description: Simulation launch error
+
+  /api/v1/ai/models/{modelId}/infer:
+    post:
+      summary: Run AI model inference
+      description: Execute inference on a specific AI model
+      tags:
+        - AI Models
+      security:
+        - BearerAuth: [student, instructor, admin]
+      parameters:
+        - name: modelId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AIInferenceRequest'
+      responses:
+        '200':
+          description: Inference completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AIInferenceResult'
+        '400':
+          description: Invalid inference request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Model not found
+        '500':
+          description: Inference error
+
+  /api/v1/progress/{studentId}/track:
+    post:
+      summary: Track student progress
+      description: Record progress for a student in the course
+      tags:
+        - Progress
+      security:
+        - BearerAuth: [student, instructor, admin]
+      parameters:
+        - name: studentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgressUpdate'
+      responses:
+        '200':
+          description: Progress tracked successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+        '400':
+          description: Invalid progress data
+        '401':
+          description: Unauthorized
+        '404':
+          description: Student not found
+        '500':
+          description: Tracking error
+
+  /api/v1/enrollments:
+    post:
+      summary: Enroll in a course
+      description: Enroll a student in a course
+      tags:
+        - Enrollments
+      security:
+        - BearerAuth: [student, instructor, admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollmentRequest'
+      responses:
+        '201':
+          description: Enrollment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enrollment'
+        '400':
+          description: Invalid enrollment request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Course not found
+        '500':
+          description: Enrollment error
+
+components:
+  schemas:
+    Course:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - status
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the course
+        title:
+          type: string
+          description: Title of the course
+          example: "Physical AI & Humanoid Robotics"
+        description:
+          type: string
+          description: Description of the course
+        duration:
+          type: integer
+          description: Duration of the course in hours
+          example: 40
+        difficulty_level:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          description: Difficulty level of the course
+        created_at:
+          type: string
+          format: date-time
+          description: When the course was created
+        updated_at:
+          type: string
+          format: date-time
+          description: When the course was last updated
+        status:
+          type: string
+          enum: [draft, published, archived]
+          description: Status of the course
+
+    CourseCreate:
+      type: object
+      required:
+        - title
+        - description
+      properties:
+        title:
+          type: string
+          maxLength: 100
+          description: Title of the course
+        description:
+          type: string
+          description: Description of the course
+        duration:
+          type: integer
+          minimum: 1
+          description: Duration of the course in hours
+        difficulty_level:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          default: beginner
+          description: Difficulty level of the course
+
+    CourseUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 100
+          description: Updated title of the course
+        description:
+          type: string
+          description: Updated description of the course
+        duration:
+          type: integer
+          minimum: 1
+          description: Updated duration of the course in hours
+        difficulty_level:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          description: Updated difficulty level of the course
+        status:
+          type: string
+          enum: [draft, published, archived]
+          description: Updated status of the course
+
+    Module:
+      type: object
+      required:
+        - id
+        - course_id
+        - title
+        - order
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          description: Title of the module
+          example: "ROS 2 Nervous System"
+        description:
+          type: string
+          description: Description of the module
+        order:
+          type: integer
+          description: Order of the module in the course
+        duration:
+          type: integer
+          description: Duration of the module in hours
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    LessonContent:
+      type: object
+      required:
+        - id
+        - content
+        - lesson_type
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        content:
+          type: string
+          description: Lesson content in Markdown format
+        lesson_type:
+          type: string
+          enum: [theory, practical, assignment, capstone]
+        duration:
+          type: integer
+          description: Duration of the lesson in minutes
+        video_url:
+          type: string
+          format: uri
+          description: URL to video content (if any)
+
+    ActivityExecution:
+      type: object
+      required:
+        - parameters
+      properties:
+        parameters:
+          type: object
+          description: Execution parameters for the activity
+          additionalProperties: true
+        environment:
+          type: string
+          enum: [simulation, hardware]
+          default: simulation
+          description: Environment to execute the activity in
+
+    ActivityResult:
+      type: object
+      required:
+        - success
+        - execution_id
+      properties:
+        success:
+          type: boolean
+          description: Whether the activity executed successfully
+        execution_id:
+          type: string
+          format: uuid
+          description: Unique identifier for this execution
+        result:
+          type: object
+          description: Execution result data
+          additionalProperties: true
+        metrics:
+          type: object
+          description: Performance metrics from the execution
+          additionalProperties: true
+
+    SimulationConfig:
+      type: object
+      required:
+        - robot_model
+        - environment
+      properties:
+        robot_model:
+          type: string
+          description: Robot model to simulate (e.g., unitree_go1, hiwonder_r1)
+        environment:
+          type: string
+          enum: [gazebo, unity, isaac_sim]
+          description: Simulation environment to use
+        scene:
+          type: string
+          description: Specific scene or world to load
+        parameters:
+          type: object
+          description: Additional simulation parameters
+          additionalProperties: true
+
+    SimulationLaunchResult:
+      type: object
+      required:
+        - success
+        - simulation_id
+      properties:
+        success:
+          type: boolean
+        simulation_id:
+          type: string
+          format: uuid
+        connection_info:
+          type: object
+          properties:
+            host:
+              type: string
+            port:
+              type: integer
+            token:
+              type: string
+              description: Authentication token for simulation access
+
+    AIInferenceRequest:
+      type: object
+      required:
+        - input_data
+      properties:
+        input_data:
+          type: object
+          description: Input data for the AI model
+          additionalProperties: true
+        parameters:
+          type: object
+          description: Inference parameters
+          additionalProperties: true
+
+    AIInferenceResult:
+      type: object
+      required:
+        - success
+        - output
+      properties:
+        success:
+          type: boolean
+        output:
+          type: object
+          description: Inference output
+          additionalProperties: true
+        execution_time:
+          type: number
+          description: Time taken for inference in seconds
+
+    ProgressUpdate:
+      type: object
+      required:
+        - progress_type
+        - item_id
+        - status
+      properties:
+        progress_type:
+          type: string
+          enum: [module, lesson, activity]
+        item_id:
+          type: string
+          format: uuid
+          description: ID of the item being progressed
+        status:
+          type: string
+          enum: [not_started, in_progress, completed]
+        completion_percentage:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: Completion percentage
+
+    Progress:
+      type: object
+      required:
+        - id
+        - enrollment_id
+        - progress_type
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        enrollment_id:
+          type: string
+          format: uuid
+        module_id:
+          type: string
+          format: uuid
+        lesson_id:
+          type: string
+          format: uuid
+        activity_id:
+          type: string
+          format: uuid
+        progress_type:
+          type: string
+          enum: [module, lesson, activity]
+        status:
+          type: string
+          enum: [not_started, in_progress, completed]
+        completion_percentage:
+          type: number
+          minimum: 0
+          maximum: 100
+        time_spent:
+          type: integer
+          description: Time spent in seconds
+        metadata:
+          type: object
+          description: Additional progress metadata
+          additionalProperties: true
+
+    EnrollmentRequest:
+      type: object
+      required:
+        - student_id
+        - course_id
+      properties:
+        student_id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+
+    Enrollment:
+      type: object
+      required:
+        - id
+        - student_id
+        - course_id
+        - status
+        - enrollment_date
+      properties:
+        id:
+          type: string
+          format: uuid
+        student_id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        enrollment_date:
+          type: string
+          format: date-time
+        start_date:
+          type: string
+          format: date-time
+        completion_date:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [enrolled, in_progress, completed, dropped]
+        progress_percentage:
+          type: number
+          minimum: 0
+          maximum: 100
+
+    Error:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Error code
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          description: Additional error details
+          additionalProperties: true
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for authentication
+
+security:
+  - BearerAuth: []
+
+tags:
+  - name: Courses
+    description: Course management endpoints
+  - name: Modules
+    description: Module management endpoints
+  - name: Lessons
+    description: Lesson content endpoints
+  - name: Activities
+    description: Activity execution endpoints
+  - name: Simulations
+    description: Simulation management endpoints
+  - name: AI Models
+    description: AI model inference endpoints
+  - name: Progress
+    description: Progress tracking endpoints
+  - name: Enrollments
+    description: Enrollment management endpoints
